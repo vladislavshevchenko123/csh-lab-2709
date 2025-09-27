@@ -1,0 +1,74 @@
+﻿<Window x:Class="_2709.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_2709"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="800" Width="800">
+    <Window.Resources>
+        <Storyboard x:Key="elAnimation" RepeatBehavior="Forever">
+            <PointAnimationUsingKeyFrames Storyboard.TargetProperty="(Ellipse.Fill).(RadialGradientBrush.GradientOrigin)" Duration="0:0:2">
+                <!-- 90° - СВЕРХУ -->
+                <LinearPointKeyFrame KeyTime="0:0:0.00" Value="0.5,0.75"/>
+                <!-- 135° -->
+                <LinearPointKeyFrame KeyTime="0:0:0.25" Value="0.32,0.68"/>
+                <!-- 180° -->
+                <LinearPointKeyFrame KeyTime="0:0:0.50" Value="0.25,0.5"/>
+                <!-- 225° -->
+                <LinearPointKeyFrame KeyTime="0:0:0.75" Value="0.32,0.32"/>
+                <!-- 270° -->
+                <LinearPointKeyFrame KeyTime="0:0:1.00" Value="0.5,0.25"/>
+                <!-- 315° -->
+                <LinearPointKeyFrame KeyTime="0:0:1.25" Value="0.68,0.32"/>
+                <!-- 0° -->
+                <LinearPointKeyFrame KeyTime="0:0:1.50" Value="0.75,0.5"/>
+                <!-- 45° -->
+                <LinearPointKeyFrame KeyTime="0:0:1.75" Value="0.68,0.68"/>
+                <!-- 90° - возврат в начало -->
+                <LinearPointKeyFrame KeyTime="0:0:2.00" Value="0.5,0.75"/>
+            </PointAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <Storyboard x:Key="circleAnimation" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="circleRotate" 
+                        Storyboard.TargetProperty="Angle" 
+                        From="45" To="405" Duration="0:0:2"/>
+        </Storyboard>
+    </Window.Resources>
+    <Grid>
+        <Ellipse Margin="0,-200,0,0" Width="200" Height="200" x:Name="el">
+            <Ellipse.Fill>
+                <RadialGradientBrush GradientOrigin="0.25,0.25">
+                    <GradientStop Color="White" Offset="0"></GradientStop>
+                    <GradientStop Color="Blue" Offset="1"></GradientStop>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard Storyboard="{StaticResource elAnimation}"/>
+                    <BeginStoryboard Storyboard="{StaticResource circleAnimation}"/>
+                </EventTrigger>
+            </Ellipse.Triggers>
+        </Ellipse>
+
+        <Ellipse Margin="0,-200,0,0" Width="30" Height="30" Fill="Gray" x:Name="rotatingCircle">
+            <Ellipse.RenderTransform>
+                <TransformGroup>
+                    <TranslateTransform X="100" Y="100"/>
+                    <RotateTransform x:Name="circleRotate" CenterX="0" CenterY="0"/>
+                </TransformGroup>
+            </Ellipse.RenderTransform>
+        </Ellipse>
+
+        <Rectangle Margin="0,150,0,0" Width="200" Height="150" Opacity="0.3" RenderTransformOrigin="0,0.5">
+            <Rectangle.Fill>
+                <VisualBrush Visual="{Binding ElementName=el}" />
+            </Rectangle.Fill>
+            <Rectangle.RenderTransform>
+                <ScaleTransform ScaleY="-1"></ScaleTransform>
+            </Rectangle.RenderTransform>
+        </Rectangle>
+
+    </Grid>
+</Window>
